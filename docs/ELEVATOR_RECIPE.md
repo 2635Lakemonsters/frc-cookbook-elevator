@@ -159,7 +159,20 @@ kV = (2 - kG) / velocity
 - `kV = 12 / top speed`, where top speed is how fast the carriage would move with the motor at its free speed. The free speed is in the table in step 2. Convert to turns per second, divide by the gearing, and multiply by the spool's circumference.
 - `kA = mass / newtons per volt`. You have both numbers from step 2.
 
-Compare the two values of kV. Put kV and kA into `ElevatorConstants.java` and run the tests again.
+### Do the two values of kV agree?
+
+The simulated elevator is built from the same numbers as your calculation, so apart from mistakes, the two should match almost exactly: **within 2%**.
+
+- **They agree:** your gearing, spool, units and reading are right. Put the calculated kV and kA into `ElevatorConstants.java` and run the tests again. `MyGainsTest` allows 10%, so it only catches bigger mistakes.
+- **They differ by more:** one of the two is wrong. Don't average them. Check these:
+  - Did you read the velocity once it was steady, with `Sim extra mass (kg)` at 0?
+  - Did you subtract your kG from the 2 V before dividing?
+  - Is the free speed in turns per **second**, divided by the gearing, and multiplied by the spool's circumference?
+  - Is your spool's **radius** in meters, not inches, and not the diameter?
+
+**Why it matters:** a kV error becomes a voltage error of `kV error * velocity`. At this elevator's cruise speed of 1.5 m/s, 2% is only 0.13 V, but 10% is 0.67 V. With kP = 100, 0.67 V puts the carriage about 7 mm off during the move.
+
+On a real elevator, friction and other losses widen the gap. [Step 7](#step-7-move-to-the-real-robot) says what to expect there.
 
 **Compare with Tuner.** If you have measured kV in Tuner, it was probably in volts per motor turn per second. Divide your kV by `MOTOR_TURNS_PER_METER` (37.6) to compare. For a Kraken X60 without FOC, expect about 0.12. If yours is far off, suspect a wrong gear ratio, a units mistake, or a lot of friction.
 
@@ -319,7 +332,7 @@ The [competition checklist](COMPETITION_CHECKLIST.md) has these steps in a form 
    If the result is far from your calculation, don't just accept it. Check the mass, the gearing and the units.
 
    Copy the final values into `ElevatorConstants.java`. The robot code sends all its gains to the Talon at startup and whenever a tunable changes, so gains typed only into Tuner will be overwritten.
-4. **kV.** Friction would spoil the one-voltage method from step 4, so apply two upward voltages and read the steady velocity for each. `kV = (volts2 - volts1) / (velocity2 - velocity1)`. Compare it with your calculation. WPILib's SysId tool is a more thorough way to measure these.
+4. **kV.** Friction would spoil the one-voltage method from step 4, so apply two upward voltages and read the steady velocity for each. `kV = (volts2 - volts1) / (velocity2 - velocity1)`. Expect the measured value to be a little higher than the calculated one, because the calculation leaves out losses in the motor and gearbox. Two voltages cancel friction that stays the same at any speed, but not losses that grow with speed. If it is within about 20% of your calculation, use the measured value. If not, check the gearing, the units and whether something is binding. WPILib's SysId tool is a more thorough way to measure these.
 5. **Feedforward only.** Keep kP and kD at 0 and make a slow move. It should roughly follow the profile.
 6. **Feedback.** Start at about a quarter of the LQR gains and work up. Stop when it is good enough.
 7. **Speed.** Raise the profile limits a little at a time.
