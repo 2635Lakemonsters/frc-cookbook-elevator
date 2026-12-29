@@ -305,13 +305,7 @@ You'll meet this notation in books and in WPILib's documentation. It says nothin
 The two sentences become `ẋ = Ax + Bu`. Written out in full:
 
 $$
-\underbrace{\begin{bmatrix} \text{velocity} \\ \text{acceleration} \end{bmatrix}}_{\dot{x}}
-=
-\underbrace{\begin{bmatrix} 0 & 1 \\ 0 & -78 \end{bmatrix}}_{A}
-\underbrace{\begin{bmatrix} \text{height} \\ \text{velocity} \end{bmatrix}}_{x}
-+
-\underbrace{\begin{bmatrix} 0 \\ 17.6 \end{bmatrix}}_{B}
-\underbrace{\text{volts}}_{u}
+\underbrace{\begin{bmatrix} \text{velocity} \cr \text{acceleration} \end{bmatrix}}_{\dot{x}} = \underbrace{\begin{bmatrix} 0 & 1 \cr 0 & -78 \end{bmatrix}}_{A} \underbrace{\begin{bmatrix} \text{height} \cr \text{velocity} \end{bmatrix}}_{x} + \underbrace{\begin{bmatrix} 0 \cr 17.6 \end{bmatrix}}_{B} \underbrace{\text{volts}}_{u}
 $$
 
 > **Where do 78 and 17.6 come from?** They are `kV/kA` and `1/kA` for this made-up elevator, rounded. They're here to show how the notation works. A different mechanism has different numbers, so check these against your own kV and kA from step 4.
