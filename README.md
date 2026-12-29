@@ -12,7 +12,7 @@ Students who already know Java, Commands v2, Phoenix 6, Motion Magic and hand-tu
 
 | You want to | Read |
 | --- | --- |
-| Learn the ideas, in simulation | [The recipe](docs/ELEVATOR_RECIPE.md) |
+| Learn the ideas, in simulation | [The recipe](docs/ELEVATOR_RECIPE.md), with its [worksheet](docs/WORKSHEET.md) |
 | Bring up a real elevator | [The competition checklist](docs/COMPETITION_CHECKLIST.md) |
 | Rebuild the project from scratch | [The build guide](docs/BUILD_GUIDE.md) |
 

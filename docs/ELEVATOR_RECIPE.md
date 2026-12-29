@@ -6,7 +6,7 @@ This is the teaching track. You will work in simulation first, and the last step
 
 **The elevator (made up):** one Kraken X60, 6:1 gearing, a spool with a 1 inch radius, an 8 kg carriage and 1.25 m of travel. All of these are in [`ElevatorConstants.java`](../src/main/java/first/robot/constants/ElevatorConstants.java).
 
-For each experiment, **write down your prediction before you run it.** A wrong prediction is where you learn something.
+For each experiment, **write down your prediction before you run it.** A wrong prediction is where you learn something. Record them, and your calculated values, on the [worksheet](WORKSHEET.md).
 
 ## Start the simulator
 
