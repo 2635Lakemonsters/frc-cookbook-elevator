@@ -19,7 +19,9 @@ Name: ______________________    Date: ______________
 
 ## Calculate
 
-| Quantity | Working | Answer |
+In **Your calculation**, write the formula with your numbers in it. In **Result**, write what you get, with its unit.
+
+| Quantity | Your calculation | Result |
 | --- | --- | --- |
 | R = 12 / stall current | | |
 | Kt = stall torque / stall current | | |
