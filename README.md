@@ -2,6 +2,8 @@
 
 A lesson and working code that teach FRC students to control an elevator, first in simulation and then on a real robot. It comes from FRC Team 2635, the Lake Monsters, and other teams are welcome to copy and change it.
 
+Part of the [FRC cookbook](https://github.com/2635Lakemonsters/frc-cookbook), where you'll find all the recipes and the order to do them in.
+
 It shows where kG, kV and kA come from, so you can calculate good starting values before the robot exists, and then moves on to feedback, state-space and LQR.
 
 ## Who it is for
