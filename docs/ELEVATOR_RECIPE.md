@@ -2,7 +2,11 @@
 
 You already know how to configure a Talon FX, use Motion Magic, hold an elevator up with a constant, and tune PID by hand. This recipe shows where those numbers come from, so you can calculate most of them before the robot exists. For kG, the calculated value becomes your starting point, and you refine it by hand.
 
-This is the teaching track. You will work in simulation first, and the last step moves to a real robot. If you already know this material and need to bring up a competition robot, use the [competition checklist](COMPETITION_CHECKLIST.md).
+**This is how you learn to tune an elevator, not how you tune one on the day.** The recipe is slow on purpose: you predict, break things, and measure them again to see why each number is what it is.
+
+Tuning a real robot is much shorter. You calculate what you can, check directions, measure a few values and tune the feedback, without the predictions and what-if experiments. That is the [competition checklist](COMPETITION_CHECKLIST.md). The safety checks stay.
+
+Here you work in simulation first, and the last step moves to a real robot.
 
 **The elevator (made up):** one Kraken X60, 6:1 gearing, a spool with a 1 inch radius, an 8 kg carriage and 1.25 m of travel. All of these are in [`ElevatorConstants.java`](../src/main/java/first/robot/constants/ElevatorConstants.java).
 
